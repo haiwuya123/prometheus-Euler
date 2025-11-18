@@ -1,0 +1,39 @@
+The use of prometheus in openEuler
+First of all,we need know about Euler system is Huawei company designed and widely using in many fields.
+And,prometheus is one of simple monitor tools in our workland.So,it's just a exercise for me,to enhance my english level.
+Now,i will introduce the whole processes to you.
+I use contained program at technology,like httpd,nginx,redis,simple images.To monitor there status at a platform,i use prometheus.
+Likewise,i pull the image of prometheus,and edit some diretories and files,to make continuous record come ture.
+I will show the whole processes in english,as follows.
+
+mkdir -p /etc/prometheus/
+cd /etc/prometheus
+toiuch prometheus.yml       it can be empty.
+docker pull prometheus
+mkdir -p /opt/prometheus/data
+cd /opt/prometheus
+vim prometheus.yml
+
+prometheus.yml:
+  global:
+    scrape_interval:15s
+    evalution_interval:15s
+  scrape_configs:
+    - job_name: 'prometheus'
+      static_configs: 
+        targets: ['your IP address']
+  scrape_configs:
+    - job_name: 'httpd_exporter'
+      static_configs:
+        targets: ['exporter IP']
+
+This is the simplest form.But it's can satisfy many situations.
+
+chmod -R 777 /opt/prometheus/data
+mkdir -p /etc/prometheus
+docker run -d -p 9090:9090 -v /opt/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml -v /opt/prometheus/data:prometheus /prom/prometheus
+
+It's uncomplicate to see ,the exporters are the key to monitor your containered,and this is all.
+
+It's first time i write these words,becase i wrote at blog before to avoid the internet.
+Thanks for all.
